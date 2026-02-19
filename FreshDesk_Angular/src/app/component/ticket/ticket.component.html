@@ -1,0 +1,91 @@
+<h2>{{ isEditMode ? 'Update Ticket' : 'Create Ticket' }}</h2>
+
+<form (ngSubmit)="submitTicket()">
+  <input type="text"
+         placeholder="Subject"
+         [(ngModel)]="ticket.subject"
+         name="subject"
+         required />
+  <br><br>
+
+  <textarea placeholder="Description"
+            [(ngModel)]="ticket.description"
+            name="description"
+            required>
+  </textarea>
+  <br><br>
+
+<label>Priority:</label>
+<select [(ngModel)]="ticket.priority" name="priority">
+  <option [value]="1">Low</option>
+  <option [value]="2">Medium</option>
+  <option [value]="3">High</option>
+  <option [value]="4">Urgent</option>
+</select>
+
+<br><br>
+
+<label>Status:</label>
+<select [(ngModel)]="ticket.status" name="status">
+  <option [value]="2">Open</option>
+  <option [value]="3">Pending</option>
+  <option [value]="4">Resolved</option>
+  <option [value]="5">Closed</option>
+</select>
+
+<br><br>
+
+  <!-- Email only for CREATE -->
+  <input *ngIf="!isEditMode"
+         type="email"
+         placeholder="Requester Email"
+         [(ngModel)]="ticket.email"
+         name="email"
+         required />
+  <br><br>
+
+  <button type="submit">
+    {{ isEditMode ? 'Update Ticket' : 'Create Ticket' }}
+  </button>
+
+  <button type="button" *ngIf="isEditMode" (click)="resetForm()">
+    Cancel
+  </button>
+</form>
+
+
+<h3>Search Ticket by ID</h3>
+
+<input type="number"
+       placeholder="Enter Ticket ID"
+       [(ngModel)]="searchId"
+       name="searchId" />
+
+<button (click)="searchById()">Search</button>
+
+<button (click)="viewTickets()">View All</button>
+
+<hr>
+
+<hr>
+
+<button (click)="viewTickets()">View Tickets</button>
+
+<hr>
+
+<div *ngFor="let t of tickets">
+  <p><b>ID:</b> {{ t.id }}</p>
+  <p><b>Subject:</b> {{ t.subject }}</p>
+  <p><b>Status:</b> {{ t.status }}</p>
+
+   <div *ngIf="t.description">
+    <p><b>Description:</b></p>
+    <div [innerHTML]="t.description"></div>
+  </div>
+
+  <br><br>
+  <button (click)="editTicket(t)">Edit</button>
+  <button (click)="deleteTicket(t.id)">Delete</button>
+
+  <hr>
+</div>
